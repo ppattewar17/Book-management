@@ -121,26 +121,28 @@ export default function Home() {
   const genres = Array.from(new Set(books.map((book) => book.genre))).sort();
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50">
+    <div className="min-h-screen animated-gradient">
       {/* Header */}
-      <header className="bg-white shadow-sm border-b border-gray-200">
+      <header className="glass border-b border-white/20 sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
           <div className="flex items-center justify-between">
-            <div className="flex items-center space-x-3">
-              <div className="bg-blue-600 p-2 rounded-lg">
+            <div className="flex items-center space-x-4">
+              <div className="bg-gradient-to-br from-purple-600 to-blue-600 p-3 rounded-2xl shadow-lg">
                 <BookOpen className="w-8 h-8 text-white" />
               </div>
               <div>
-                <h1 className="text-3xl font-bold text-gray-900">Book Management System</h1>
+                <h1 className="text-3xl font-bold bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent">
+                  Book Management System
+                </h1>
                 <p className="text-sm text-gray-600">Manage your book collection with ease</p>
               </div>
             </div>
             <button
               onClick={() => setIsFormOpen(true)}
-              className="flex items-center space-x-2 px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors shadow-md hover:shadow-lg"
+              className="btn-glow flex items-center space-x-2 px-6 py-3 bg-gradient-to-r from-purple-600 to-blue-600 text-white rounded-xl hover:from-purple-700 hover:to-blue-700 transition-all shadow-lg hover:shadow-xl transform hover:scale-105"
             >
               <Plus className="w-5 h-5" />
-              <span className="font-medium">Add Book</span>
+              <span className="font-semibold">Add Book</span>
             </button>
           </div>
         </div>
@@ -158,20 +160,23 @@ export default function Home() {
         />
 
         {/* Stats */}
-        <div className="mb-6 flex items-center justify-between">
-          <p className="text-gray-600">
-            Showing <span className="font-semibold text-gray-900">{filteredBooks.length}</span> of{' '}
-            <span className="font-semibold text-gray-900">{books.length}</span> books
-          </p>
+        <div className="mb-6 glass rounded-xl p-4 flex items-center justify-between">
+          <div className="flex items-center space-x-2">
+            <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+            <p className="text-gray-700">
+              Showing <span className="font-bold text-purple-600">{filteredBooks.length}</span> of{' '}
+              <span className="font-bold text-blue-600">{books.length}</span> books
+            </p>
+          </div>
           {(searchTerm || selectedGenre) && (
             <button
               onClick={() => {
                 setSearchTerm('');
                 setSelectedGenre('');
               }}
-              className="text-sm text-blue-600 hover:text-blue-700 font-medium"
+              className="text-sm text-purple-600 hover:text-purple-700 font-semibold hover:underline transition-all"
             >
-              Clear filters
+              Clear filters ✕
             </button>
           )}
         </div>
@@ -179,43 +184,58 @@ export default function Home() {
         {/* Loading State */}
         {isLoading && (
           <div className="flex flex-col items-center justify-center py-20">
-            <Loader2 className="w-12 h-12 text-blue-600 animate-spin mb-4" />
-            <p className="text-gray-600">Loading books...</p>
+            <div className="relative">
+              <Loader2 className="w-16 h-16 text-purple-600 animate-spin" />
+              <div className="absolute inset-0 w-16 h-16 border-4 border-purple-200 rounded-full animate-pulse"></div>
+            </div>
+            <p className="mt-6 text-gray-700 font-medium">Loading your books...</p>
           </div>
         )}
 
         {/* Error State */}
         {error && (
-          <div className="bg-red-50 border border-red-200 rounded-lg p-4 mb-6">
-            <p className="text-red-800">{error}</p>
-            <button
-              onClick={fetchBooks}
-              className="mt-2 text-sm text-red-600 hover:text-red-700 font-medium"
-            >
-              Try again
-            </button>
+          <div className="glass rounded-xl p-6 mb-6 border-l-4 border-red-500">
+            <div className="flex items-start space-x-3">
+              <div className="flex-shrink-0">
+                <div className="w-10 h-10 bg-red-100 rounded-full flex items-center justify-center">
+                  <span className="text-red-600 text-xl">⚠</span>
+                </div>
+              </div>
+              <div className="flex-1">
+                <h3 className="text-red-800 font-semibold mb-1">Oops! Something went wrong</h3>
+                <p className="text-red-700">{error}</p>
+                <button
+                  onClick={fetchBooks}
+                  className="mt-3 text-sm text-red-600 hover:text-red-700 font-semibold hover:underline"
+                >
+                  Try again →
+                </button>
+              </div>
+            </div>
           </div>
         )}
 
         {/* Empty State */}
         {!isLoading && !error && filteredBooks.length === 0 && (
-          <div className="text-center py-20">
-            <BookOpen className="w-16 h-16 text-gray-400 mx-auto mb-4" />
-            <h3 className="text-xl font-semibold text-gray-900 mb-2">
-              {searchTerm || selectedGenre ? 'No books found' : 'No books yet'}
+          <div className="glass rounded-2xl p-12 text-center">
+            <div className="inline-block p-6 bg-gradient-to-br from-purple-100 to-blue-100 rounded-full mb-6">
+              <BookOpen className="w-20 h-20 text-purple-600" />
+            </div>
+            <h3 className="text-2xl font-bold text-gray-900 mb-3">
+              {searchTerm || selectedGenre ? 'No books found' : 'Your library is empty'}
             </h3>
-            <p className="text-gray-600 mb-6">
+            <p className="text-gray-600 mb-8 max-w-md mx-auto">
               {searchTerm || selectedGenre
-                ? 'Try adjusting your search or filter criteria'
-                : 'Get started by adding your first book'}
+                ? 'Try adjusting your search or filter criteria to find what you\'re looking for'
+                : 'Start building your collection by adding your first book'}
             </p>
             {!searchTerm && !selectedGenre && (
               <button
                 onClick={() => setIsFormOpen(true)}
-                className="inline-flex items-center space-x-2 px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+                className="btn-glow inline-flex items-center space-x-2 px-8 py-4 bg-gradient-to-r from-purple-600 to-blue-600 text-white rounded-xl hover:from-purple-700 hover:to-blue-700 transition-all shadow-lg hover:shadow-xl transform hover:scale-105"
               >
                 <Plus className="w-5 h-5" />
-                <span>Add Your First Book</span>
+                <span className="font-semibold">Add Your First Book</span>
               </button>
             )}
           </div>

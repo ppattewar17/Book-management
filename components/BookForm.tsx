@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { Book } from '@/lib/api';
-import { X } from 'lucide-react';
+import { X, Save, Sparkles } from 'lucide-react';
 
 interface BookFormProps {
     book?: Book | null;
@@ -77,23 +77,28 @@ export default function BookForm({ book, onSubmit, onClose, isLoading }: BookFor
     };
 
     return (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
-            <div className="bg-white rounded-lg shadow-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
-                <div className="sticky top-0 bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between">
-                    <h2 className="text-2xl font-bold text-gray-800">
-                        {book ? 'Edit Book' : 'Add New Book'}
-                    </h2>
+        <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 z-50 animate-in fade-in duration-200">
+            <div className="glass rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto border border-white/20 animate-in zoom-in-95 duration-200">
+                <div className="sticky top-0 glass border-b border-white/20 px-6 py-4 flex items-center justify-between">
+                    <div className="flex items-center space-x-3">
+                        <div className="bg-gradient-to-br from-purple-600 to-blue-600 p-2 rounded-lg">
+                            <Sparkles className="w-5 h-5 text-white" />
+                        </div>
+                        <h2 className="text-2xl font-bold bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent">
+                            {book ? 'Edit Book' : 'Add New Book'}
+                        </h2>
+                    </div>
                     <button
                         onClick={onClose}
-                        className="text-gray-400 hover:text-gray-600 transition-colors"
+                        className="text-gray-400 hover:text-gray-600 transition-colors p-2 hover:bg-gray-100 rounded-lg"
                     >
                         <X className="w-6 h-6" />
                     </button>
                 </div>
 
-                <form onSubmit={handleSubmit} className="p-6 space-y-4">
+                <form onSubmit={handleSubmit} className="p-6 space-y-5">
                     <div>
-                        <label htmlFor="title" className="block text-sm font-medium text-gray-700 mb-1">
+                        <label htmlFor="title" className="block text-sm font-semibold text-gray-700 mb-2">
                             Title *
                         </label>
                         <input
@@ -102,15 +107,15 @@ export default function BookForm({ book, onSubmit, onClose, isLoading }: BookFor
                             name="title"
                             value={formData.title}
                             onChange={handleChange}
-                            className={`w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent ${errors.title ? 'border-red-500' : 'border-gray-300'
+                            className={`w-full px-4 py-3 border-2 rounded-xl focus:ring-2 focus:ring-purple-500 transition-all ${errors.title ? 'border-red-500 focus:border-red-500' : 'border-gray-200 focus:border-purple-500'
                                 }`}
                             placeholder="Enter book title"
                         />
-                        {errors.title && <p className="mt-1 text-sm text-red-600">{errors.title}</p>}
+                        {errors.title && <p className="mt-2 text-sm text-red-600 flex items-center"><span className="mr-1">⚠</span>{errors.title}</p>}
                     </div>
 
                     <div>
-                        <label htmlFor="author" className="block text-sm font-medium text-gray-700 mb-1">
+                        <label htmlFor="author" className="block text-sm font-semibold text-gray-700 mb-2">
                             Author *
                         </label>
                         <input
@@ -119,16 +124,16 @@ export default function BookForm({ book, onSubmit, onClose, isLoading }: BookFor
                             name="author"
                             value={formData.author}
                             onChange={handleChange}
-                            className={`w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent ${errors.author ? 'border-red-500' : 'border-gray-300'
+                            className={`w-full px-4 py-3 border-2 rounded-xl focus:ring-2 focus:ring-purple-500 transition-all ${errors.author ? 'border-red-500 focus:border-red-500' : 'border-gray-200 focus:border-purple-500'
                                 }`}
                             placeholder="Enter author name"
                         />
-                        {errors.author && <p className="mt-1 text-sm text-red-600">{errors.author}</p>}
+                        {errors.author && <p className="mt-2 text-sm text-red-600 flex items-center"><span className="mr-1">⚠</span>{errors.author}</p>}
                     </div>
 
                     <div className="grid grid-cols-2 gap-4">
                         <div>
-                            <label htmlFor="genre" className="block text-sm font-medium text-gray-700 mb-1">
+                            <label htmlFor="genre" className="block text-sm font-semibold text-gray-700 mb-2">
                                 Genre *
                             </label>
                             <select
@@ -136,7 +141,7 @@ export default function BookForm({ book, onSubmit, onClose, isLoading }: BookFor
                                 name="genre"
                                 value={formData.genre}
                                 onChange={handleChange}
-                                className={`w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent ${errors.genre ? 'border-red-500' : 'border-gray-300'
+                                className={`w-full px-4 py-3 border-2 rounded-xl focus:ring-2 focus:ring-purple-500 transition-all ${errors.genre ? 'border-red-500 focus:border-red-500' : 'border-gray-200 focus:border-purple-500'
                                     }`}
                             >
                                 <option value="">Select genre</option>
@@ -153,11 +158,11 @@ export default function BookForm({ book, onSubmit, onClose, isLoading }: BookFor
                                 <option value="Self-Help">Self-Help</option>
                                 <option value="Other">Other</option>
                             </select>
-                            {errors.genre && <p className="mt-1 text-sm text-red-600">{errors.genre}</p>}
+                            {errors.genre && <p className="mt-2 text-sm text-red-600 flex items-center"><span className="mr-1">⚠</span>{errors.genre}</p>}
                         </div>
 
                         <div>
-                            <label htmlFor="publicationYear" className="block text-sm font-medium text-gray-700 mb-1">
+                            <label htmlFor="publicationYear" className="block text-sm font-semibold text-gray-700 mb-2">
                                 Publication Year *
                             </label>
                             <input
@@ -166,20 +171,20 @@ export default function BookForm({ book, onSubmit, onClose, isLoading }: BookFor
                                 name="publicationYear"
                                 value={formData.publicationYear}
                                 onChange={handleChange}
-                                className={`w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent ${errors.publicationYear ? 'border-red-500' : 'border-gray-300'
+                                className={`w-full px-4 py-3 border-2 rounded-xl focus:ring-2 focus:ring-purple-500 transition-all ${errors.publicationYear ? 'border-red-500 focus:border-red-500' : 'border-gray-200 focus:border-purple-500'
                                     }`}
                                 placeholder="2024"
                                 min="1000"
                                 max={new Date().getFullYear()}
                             />
                             {errors.publicationYear && (
-                                <p className="mt-1 text-sm text-red-600">{errors.publicationYear}</p>
+                                <p className="mt-2 text-sm text-red-600 flex items-center"><span className="mr-1">⚠</span>{errors.publicationYear}</p>
                             )}
                         </div>
                     </div>
 
                     <div>
-                        <label htmlFor="description" className="block text-sm font-medium text-gray-700 mb-1">
+                        <label htmlFor="description" className="block text-sm font-semibold text-gray-700 mb-2">
                             Description (optional)
                         </label>
                         <textarea
@@ -188,7 +193,7 @@ export default function BookForm({ book, onSubmit, onClose, isLoading }: BookFor
                             value={formData.description}
                             onChange={handleChange}
                             rows={4}
-                            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none"
+                            className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all resize-none"
                             placeholder="Enter book description"
                         />
                     </div>
@@ -197,17 +202,27 @@ export default function BookForm({ book, onSubmit, onClose, isLoading }: BookFor
                         <button
                             type="button"
                             onClick={onClose}
-                            className="flex-1 px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors"
+                            className="flex-1 px-4 py-3 border-2 border-gray-300 text-gray-700 rounded-xl hover:bg-gray-50 transition-all font-semibold"
                             disabled={isLoading}
                         >
                             Cancel
                         </button>
                         <button
                             type="submit"
-                            className="flex-1 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors disabled:bg-blue-400 disabled:cursor-not-allowed"
+                            className="btn-glow flex-1 px-4 py-3 bg-gradient-to-r from-purple-600 to-blue-600 text-white rounded-xl hover:from-purple-700 hover:to-blue-700 transition-all disabled:opacity-50 disabled:cursor-not-allowed font-semibold shadow-lg hover:shadow-xl flex items-center justify-center space-x-2"
                             disabled={isLoading}
                         >
-                            {isLoading ? 'Saving...' : book ? 'Update Book' : 'Add Book'}
+                            {isLoading ? (
+                                <>
+                                    <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white"></div>
+                                    <span>Saving...</span>
+                                </>
+                            ) : (
+                                <>
+                                    <Save className="w-5 h-5" />
+                                    <span>{book ? 'Update Book' : 'Add Book'}</span>
+                                </>
+                            )}
                         </button>
                     </div>
                 </form>
